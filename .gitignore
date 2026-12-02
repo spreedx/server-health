@@ -1,0 +1,3 @@
+# Machine-specific variants (e.g. a page with your own banner)
+local/
+__pycache__/

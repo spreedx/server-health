@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Server health</title>
+<style>
+/* JetBrains Mono (SIL Open Font License 1.1, https://github.com/JetBrains/JetBrainsMono),
+   subset to ASCII, box drawing, blocks, braille and a few symbols (~8 KB) */
+@font-face { font-family: "Health Mono"; font-display: block;
+  src: url(data:font/woff2;base64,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) format("woff2"); }
+/* Catppuccin Macchiato */
+:root {
+  --base: #24273a; --mantle: #1e2030; --surface0: #363a4f; --surface1: #494d64; --surface2: #5b6078;
+  --overlay0: #6e738d; --overlay1: #8087a2; --subtext0: #a5adcb; --text: #cad3f5;
+  --lavender: #b7bdf8; --blue: #8aadf4; --green: #a6da95; --yellow: #eed49f; --red: #ed8796; --mauve: #c6a0f6;
+}
+* { box-sizing: border-box; }
+html { background: var(--base); color: var(--text); }
+body {
+  margin: 0; padding: 2.5rem 2rem 3rem;
+  font: 15px/1.6 "Health Mono", ui-monospace, monospace;
+}
+/* Only the banner is centred; everything below it is left-aligned */
+#status, #data, footer { max-width: 76ch; }
+
+/* Banner: plain text in the embedded font. Font size follows the screen width so it always fits. */
+h1 { margin: 0 0 1rem; color: var(--mauve); font-weight: normal; }
+h1 pre { width: fit-content; margin: 0 auto; font: inherit; line-height: 1.15; }
+h1 .wide { font-size: min(14px, calc((100vw - 2rem) / 59)); }   /* 98 columns × 0.6 em */
+h1 .narrow { display: none; font-size: min(14px, calc((100vw - 2rem) / 29.6)); }   /* 49 columns */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Shown only when something is wrong */
+#status { margin: 1.6rem 0 0; color: var(--subtext0); }
+#status b { font-weight: normal; color: var(--text); }
+
+h2 {
+  display: flex; align-items: center; gap: 1ch;
+  margin: 1.6rem 0 .4rem; font-size: inherit; font-weight: normal; color: var(--lavender);
+}
+h2::before { content: ""; width: 2ch; border-top: 1px solid var(--surface2); }
+h2::after  { content: ""; flex: 1;    border-top: 1px solid var(--surface2); }
+
+.row { display: grid; grid-template-columns: 13ch 20ch 9ch 1fr; align-items: baseline; }
+.row .k { color: var(--subtext0); white-space: nowrap; }
+.row .v { text-align: right; padding-right: 2ch; }
+.row .x { color: var(--overlay1); }
+.row .w { grid-column: 2 / -1; }          /* text spanning the bar + value columns */
+.row.svc { grid-template-columns: 13ch 1fr; }
+.row.svc .w { grid-column: 2; }
+
+/* One braille character per fixed-width cell: stays aligned even with a fallback font */
+.cells { display: inline-flex; }
+.cells i { display: inline-block; width: 1ch; text-align: center; font-style: normal; }
+
+.ok { color: var(--green); } .warn { color: var(--yellow); } .bad { color: var(--red); }
+.dim { color: var(--surface1); } .info { color: var(--overlay0); } .spark { color: var(--blue); }
+.stale main section { opacity: .45; }
+
+footer { margin-top: 2.5rem; color: var(--overlay0); font-size: 13px; }
+
+@media (max-width: 640px) {
+  h1 .wide { display: none; }
+  h1 .narrow { display: block; }
+}
+@media (max-width: 560px) {
+  body { font-size: 13px; padding: 1.5rem 1rem 3rem; }
+  .row { grid-template-columns: 12ch 20ch 8ch; }
+  .row .x { grid-column: 2 / -1; }
+  .row.svc { grid-template-columns: 12ch 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="sr">Server health</span><pre class="wide" aria-hidden="true">
+███████╗███████╗██████╗ ██╗   ██╗███████╗██████╗    ██╗  ██╗███████╗ █████╗ ██╗  ████████╗██╗  ██╗
+██╔════╝██╔════╝██╔══██╗██║   ██║██╔════╝██╔══██╗   ██║  ██║██╔════╝██╔══██╗██║  ╚══██╔══╝██║  ██║
+███████╗█████╗  ██████╔╝██║   ██║█████╗  ██████╔╝   ███████║█████╗  ███████║██║     ██║   ███████║
+╚════██║██╔══╝  ██╔══██╗╚██╗ ██╔╝██╔══╝  ██╔══██╗   ██╔══██║██╔══╝  ██╔══██║██║     ██║   ██╔══██║
+███████║███████╗██║  ██║ ╚████╔╝ ███████╗██║  ██║   ██║  ██║███████╗██║  ██║███████╗██║   ██║  ██║
+╚══════╝╚══════╝╚═╝  ╚═╝  ╚═══╝  ╚══════╝╚═╝  ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚═╝   ╚═╝  ╚═╝</pre><pre class="narrow" aria-hidden="true">
+███████╗███████╗██████╗ ██╗   ██╗███████╗██████╗
+██╔════╝██╔════╝██╔══██╗██║   ██║██╔════╝██╔══██╗
+███████╗█████╗  ██████╔╝██║   ██║█████╗  ██████╔╝
+╚════██║██╔══╝  ██╔══██╗╚██╗ ██╔╝██╔══╝  ██╔══██╗
+███████║███████╗██║  ██║ ╚████╔╝ ███████╗██║  ██║
+╚══════╝╚══════╝╚═╝  ╚═╝  ╚═══╝  ╚══════╝╚═╝  ╚═╝
+
+██╗  ██╗███████╗ █████╗ ██╗  ████████╗██╗  ██╗
+██║  ██║██╔════╝██╔══██╗██║  ╚══██╔══╝██║  ██║
+███████║█████╗  ███████║██║     ██║   ███████║
+██╔══██║██╔══╝  ██╔══██║██║     ██║   ██╔══██║
+██║  ██║███████╗██║  ██║███████╗██║   ██║  ██║
+╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚═╝   ╚═╝  ╚═╝</pre></h1>
+  <p id="status" hidden></p>
+  <div id="data"></div>
+  <noscript><p>This page needs JavaScript to show the data.</p></noscript>
+  <footer id="foot"></footer>
+</main>
+<script>
+"use strict";
+const REFRESH = 5;          // seconds between fetches (the collector writes every 5 s)
+const SHOW_SPARK = false;   // CPU sparkline next to the CPU bar (turned off for now)
+const SPARK_CELLS = 10;     // 10 braille cells = 20 samples ≈ 100 s of CPU history
+
+/* ---------- Helpers ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const lvl = (v, warn, bad) => v >= bad ? "bad" : v >= warn ? "warn" : "ok";
+const rank = { ok: 0, info: 0, warn: 1, bad: 2 };
+const dot = l => `<span class="${l}">●</span>`;
+const pct = (u, t) => t > 0 ? u / t * 100 : 0;
+
+function dur(s) {
+  s = Math.max(0, Math.floor(s));
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return d ? `${d} d ${h} h` : h ? `${h} h ${m} min` : m ? `${m} min` : `${s} s`;
+}
+const UNITS = ["B", "KB", "MB", "GB", "TB"];
+function unitOf(b) { let i = 0; while (b >= 1024 && i < 4) { b /= 1024; i++; } return i; }
+function num(b, i) { const v = b / 1024 ** i; return v < 10 && i ? v.toFixed(1) : Math.round(v); }
+const size = b => { const i = unitOf(b); return `${num(b, i)} ${UNITS[i]}`; };
+const pair = (u, t) => { const i = unitOf(t); return `${num(u, i)} / ${num(t, i)} ${UNITS[i]}`; };
+function when(t) {
+  const d = new Date(t * 1000), now = new Date();
+  const hm = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const y = new Date(now); y.setDate(now.getDate() - 1);
+  if (d.toDateString() === now.toDateString()) return `today ${hm}`;
+  if (d.toDateString() === y.toDateString()) return `yesterday ${hm}`;
+  return d.toLocaleDateString([], { day: "numeric", month: "short" }) + ` ${hm}`;
+}
+
+// Braille bar: 2 steps per cell (⡇ half, ⣿ full), dim ⣀ track for the empty part.
+function bar(p, l, cells = 20) {
+  let n = Math.round(Math.min(100, Math.max(0, p)) / 100 * cells * 2);
+  if (n === 0 && p >= 0.5) n = 1;
+  let s = "";
+  for (let i = 0; i < cells; i++) {
+    const c = 2 * i + 2 <= n ? "⣿" : 2 * i + 1 === n ? "⡇" : null;
+    s += c ? `<i class="${l}">${c}</i>` : `<i class="dim">⣀</i>`;
+  }
+  return `<span class="cells">${s}</span>`;
+}
+// Braille sparkline: each cell holds 2 samples, each 0–4 dots high, filled from the bottom.
+const LEFT = [0x40, 0x04, 0x02, 0x01], RIGHT = [0x80, 0x20, 0x10, 0x08];
+function spark(values) {
+  const v = values.slice(-SPARK_CELLS * 2);
+  while (v.length < SPARK_CELLS * 2) v.unshift(null);
+  const h = x => x == null ? 0 : Math.max(x > 0 ? 1 : 0, Math.round(x / 25));
+  let s = "";
+  for (let i = 0; i < v.length; i += 2) {
+    let code = 0x2800;
+    for (let k = 0; k < h(v[i]); k++) code += LEFT[k];
+    for (let k = 0; k < h(v[i + 1]); k++) code += RIGHT[k];
+    s += `<i>${String.fromCharCode(code)}</i>`;
+  }
+  return `<span class="cells spark" title="CPU, last ${SPARK_CELLS * 2 * REFRESH} s">${s}</span>`;
+}
+
+/* ---------- Rendering ---------- */
+let data = null, issues = [], fetchFailed = false, cpuHistory = [], lastTime = 0;
+
+const meter = (k, p, l, value, extra = "") =>
+  `<div class="row"><span class="k">${k}</span>${bar(p, l)}<span class="v ${l}">${value}</span><span class="x">${extra}</span></div>`;
+const line = (k, text) => `<div class="row"><span class="k">${k}</span><span class="w">${text}</span></div>`;
+const svc = (l, k, text) => `<div class="row svc"><span class="k">${dot(l)} ${esc(k)}</span><span class="w">${text}</span></div>`;
+const section = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
+
+function throttle(hex) {
+  if (hex == null) return null;
+  const t = parseInt(hex, 16), now = t & 0xf, past = (t >> 16) & 0xf;
+  if (now & 1) return ["bad", "undervoltage now"];
+  if (now) return ["bad", "throttled now"];
+  if (past & 1) return ["warn", "undervoltage since boot"];
+  if (past) return ["warn", "throttled since boot"];
+  return ["ok", "no throttling"];
+}
+
+function render() {
+  const d = data, out = [];
+  issues = [];
+  const note = (l, name) => { if (rank[l] > 0) issues.push([l, name]); return l; };
+
+  // System
+  let s = line("Uptime", dur(d.uptime));
+  const cpu = d.cpu.pct, cl = note(lvl(cpu, 80, 95), "CPU");
+  s += meter("CPU", cpu, cl, `${Math.round(cpu)} %`, SHOW_SPARK ? spark(cpuHistory) : "");
+  const ld = d.cpu.load, ll = note(lvl(ld[0], 4, 8), "load");
+  s += line("Load", `<span class="${ll}">${ld[0].toFixed(2)}</span> ${ld[1].toFixed(2)} ${ld[2].toFixed(2)}`);
+  const mp = pct(d.mem.used, d.mem.total), ml = note(lvl(mp, 85, 95), "RAM");
+  s += meter("RAM", mp, ml, `${Math.round(mp)} %`, pair(d.mem.used, d.mem.total));
+  if (d.swap.total > 0) {
+    const sp = pct(d.swap.used, d.swap.total), sl = note(lvl(sp, 10, 50), "swap");
+    s += meter("Swap", sp, sl, `${Math.round(sp)} %`, pair(d.swap.used, d.swap.total));
+  } else s += line("Swap", `<span class="warn">no swap</span>`);
+  const tl = note(lvl(d.temp, 70, 80), "temperature"), th = throttle(d.throttled);
+  if (th) note(th[0], th[1]);
+  s += meter("Temperature", d.temp, tl, `${Math.round(d.temp)} °C`, th ? `<span class="${th[0] === "ok" ? "" : th[0]}">${th[1]}</span>` : "");
+  s += line("Network", `↓ ${size(d.net.rx)}/s &nbsp; ↑ ${size(d.net.tx)}/s`);
+  out.push(section("System", s));
+
+  // Storage
+  s = "";
+  for (const k of d.disks) {
+    if (!k.mounted) { note("bad", k.name); s += line(esc(k.name), `<span class="bad">not mounted</span>`); continue; }
+    const p = pct(k.used, k.total), l = note(lvl(p, 80, 90), k.name);
+    s += meter(esc(k.name), p, l, `${Math.round(p)} %`, pair(k.used, k.total));
+  }
+  out.push(section("Storage", s));
+
+  // Services
+  s = "";
+  for (const v of d.services) s += svc(note(v.running ? "ok" : "bad", v.name), v.name, v.running ? "running" : `<span class="bad">stopped</span>`);
+  if (d.containers == null) s += svc(note("bad", "containers"), "Containers", `<span class="bad">Docker not answering</span>`);
+  else for (const c of d.containers) {
+    if (c.state !== "running") { s += svc(note("bad", c.name), c.name, `<span class="bad">${esc(c.state)}</span>`); continue; }
+    let l = c.restarts >= 3 ? "warn" : "ok", parts = c.started ? [`up ${dur(d.time - c.started)}`] : [];
+    parts.push(c.restarts >= 3 ? `<span class="warn">${c.restarts} restarts</span>` : `${c.restarts} restart${c.restarts === 1 ? "" : "s"}`);
+    if (c.answering === false) { l = "bad"; parts.push(`<span class="bad">not answering</span>`); }
+    else if (c.answering) parts.push("answering");
+    s += svc(note(l, c.name), c.name, parts.join(" · "));
+  }
+  out.push(section("Services", s));
+
+  // Maintenance
+  s = "";
+  // Each row is optional: the collector sends null when the tool or setting is missing.
+  const b = d.backup;
+  if (b && b.time == null) s += svc(note("warn", "backup"), "Backup", `<span class="warn">no backup found</span>`);
+  else if (b) {
+    const age = d.time - b.time;
+    const l = note(!b.ok ? "bad" : lvl(age / 3600, 26, 50), "backup");
+    s += svc(l, "Backup", `<span class="${l === "ok" ? "" : l}">${b.ok ? "OK" : "FAILED"}</span> · ${when(b.time)} (${dur(age)} ago)`);
+  }
+  if (d.lbu) {
+    const ch = d.lbu.changes;
+    s += svc(note(ch ? "warn" : "ok", "lbu"), "lbu", ch ? `<span class="warn">${ch} unsaved change${ch === 1 ? "" : "s"}</span>` : "all changes saved");
+  }
+  if (d.updates != null) s += svc("info", "Updates", d.updates ? `${d.updates} package${d.updates === 1 ? "" : "s"} available` : "up to date");
+  if (d.clock) s += svc(note(d.clock.synced ? "ok" : "warn", "clock"), "Clock", d.clock.synced ? "synced" : `<span class="warn">not synced</span>`);
+  if (s) out.push(section("Maintenance", s));
+
+  document.getElementById("data").innerHTML = out.join("");
+  tick();
+}
+
+// Status line: recomputed every second so "updated N s ago" stays live.
+function tick() {
+  if (!data) return;
+  const age = Math.max(0, Date.now() / 1000 - data.time);
+  const list = issues.slice();
+  if (fetchFailed) list.unshift(["bad", "cannot reach the Pi"]);
+  else if (age > 60) list.unshift(["bad", "collector stopped"]);
+  else if (age > 20) list.unshift(["warn", "data is late"]);
+  const worst = list.reduce((w, [l]) => rank[l] > rank[w] ? l : w, "ok");
+  const head = worst === "ok" ? "All systems OK"
+    : `${worst === "bad" ? "Problem" : "Warning"}: ${list.filter(([l]) => l === worst).map(([, n]) => n).join(", ")}`;
+  const st = document.getElementById("status");
+  st.hidden = worst === "ok";
+  if (!st.hidden) st.innerHTML = `${dot(worst)} <b>${esc(head)}</b> · updated ${dur(age)} ago`;
+  document.getElementById("foot").textContent = `${data.host} · ${data.kernel} · updated ${dur(age)} ago`;
+  document.documentElement.classList.toggle("stale", fetchFailed || age > 60);
+}
+
+async function load() {
+  try {
+    const r = await fetch("status.json", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+    fetchFailed = false;
+    if (data.time !== lastTime) { lastTime = data.time; cpuHistory.push(data.cpu.pct); cpuHistory = cpuHistory.slice(-SPARK_CELLS * 2); }
+    render();
+  } catch (e) {
+    fetchFailed = true;
+    if (data) tick();
+    else { const st = document.getElementById("status"); st.hidden = false; st.innerHTML = `${dot("bad")} <b>Cannot reach the Pi</b>`; }
+  }
+}
+load();
+setInterval(load, REFRESH * 1000);
+setInterval(tick, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+#!/sbin/openrc-run
+# Health page collector (/srv/health/collect.sh), writes /run/health/status.json.
+# Installed as /etc/init.d/health (saved with "lbu include /etc/init.d/health").
+
+name="health"
+description="Health page collector"
+command="/srv/health/collect.sh"
+supervisor=supervise-daemon
+error_log="/srv/log/health.log"
+
+depend() {
+	need srv-mounted localmount
+	after docker caddy chronyd
+}
+
+start_pre() {
+	checkpath -d -m 0755 -o root:root /run/health
+}
