@@ -2,21 +2,7 @@
 
 An ultra-light, text-only status page for a small home server. It was made for **Alpine Linux (diskless) on a Raspberry Pi**, but most of it works on any Linux box.
 
-```
-███████╗███████╗██████╗ ██╗   ██╗███████╗██████╗    ██╗  ██╗███████╗ █████╗ ██╗  ████████╗██╗  ██╗
-██╔════╝██╔════╝██╔══██╗██║   ██║██╔════╝██╔══██╗   ██║  ██║██╔════╝██╔══██╗██║  ╚══██╔══╝██║  ██║
-███████╗█████╗  ██████╔╝██║   ██║█████╗  ██████╔╝   ███████║█████╗  ███████║██║     ██║   ███████║
-╚════██║██╔══╝  ██╔══██╗╚██╗ ██╔╝██╔══╝  ██╔══██╗   ██╔══██║██╔══╝  ██╔══██║██║     ██║   ██╔══██║
-███████║███████╗██║  ██║ ╚████╔╝ ███████╗██║  ██║   ██║  ██║███████╗██║  ██║███████╗██║   ██║  ██║
-╚══════╝╚══════╝╚═╝  ╚═╝  ╚═══╝  ╚══════╝╚═╝  ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚═╝   ╚═╝  ╚═╝
-
-── System ─────────────────────────────────────────────
-Uptime       4 d 7 h
-CPU          ⣿⣿⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀    9 %
-RAM          ⣿⣿⣿⣿⡇⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀   21 %   0.8 / 3.7 GB
-Temperature  ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⣀⣀⣀⣀⣀⣀⣀⣀⣀   53 °C  no throttling
-...
-```
+![server-health page with fake data](docs/screenshot.png)
 
 - **A shell script** (busybox `sh`) reads `/proc`, `/sys` and a few tools, then writes a small `status.json` to RAM every 5 seconds.
 - **A single static HTML page** fetches that file and shows it. It's served by any web server (Caddy here). Catppuccin Macchiato colours, braille bars, ANSI Shadow banner.
