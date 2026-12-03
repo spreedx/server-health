@@ -119,9 +119,9 @@ clock() {   # every 60 s, needs chrony
 	case $(chronyc -n tracking 2>/dev/null) in *"Leap status"*": Normal"*) CLOCK=true ;; *) CLOCK=false ;; esac
 	CLOCK="{\"synced\":$CLOCK}"
 }
-lbu_changes() {   # every 5 min, Alpine diskless only; the shell history file always differs, so it is ignored
+lbu_changes() {   # every 5 min, Alpine diskless only; ignores files that change by themselves (shell history, rclone token refresh)
 	command -v lbu >/dev/null || { LBU=null; return; }
-	LBU="{\"changes\":$(lbu status 2>/dev/null | grep -vc 'root/\.ash_history$')}"
+	LBU="{\"changes\":$(lbu status 2>/dev/null | grep -vcE 'root/\.ash_history$|etc/rclone/rclone\.conf$')}"
 }
 updates() {   # every hour, Alpine only, from the local package index (no download)
 	command -v apk >/dev/null || { UPD_N=null; return; }
